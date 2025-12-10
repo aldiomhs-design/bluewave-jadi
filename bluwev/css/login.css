@@ -1,0 +1,667 @@
+/* ============================================
+   CSS TEMA BLUEWAVE - VISUAL PREMIUM PRO
+   ============================================ */
+
+:root {
+  /* Palette warna Deep Ocean */
+  --deep-ocean: #0a0e29;
+  --midnight-blue: #0f1b3d;
+  --ocean-blue: #1a2b5c;
+  --wave-blue: #2c4a8c;
+  --bright-blue: #3a6bc5;
+  --electric-blue: #00a8ff;
+  --cyan-glow: #00f7ff;
+  --light-cyan: #8afcff;
+  --purple-accent: #6c5ce7;
+  
+  /* Gradient Premium */
+  --bg-main: linear-gradient(145deg, 
+    var(--deep-ocean) 0%, 
+    var(--midnight-blue) 30%, 
+    var(--ocean-blue) 60%, 
+    var(--wave-blue) 100%);
+  
+  --bg-animated: linear-gradient(-45deg, 
+    #0a0e29, #0f1b3d, #1a2b5c, #2c4a8c, 
+    #3a6bc5, #2c4a8c, #1a2b5c, #0f1b3d);
+  
+  /* Efek Cahaya */
+  --neon-blue: #00a8ff;
+  --neon-cyan: #00f7ff;
+  --glow-blue: rgba(0, 168, 255, 0.7);
+  --glow-cyan: rgba(0, 247, 255, 0.7);
+  
+  /* Card Styling */
+  --card-bg: rgba(16, 24, 53, 0.85);
+  --card-border: rgba(58, 107, 197, 0.3);
+  --card-glass: rgba(16, 24, 53, 0.25);
+  
+  /* Text Colors */
+  --text-white: #ffffff;
+  --text-light: #e6f7ff;
+  --text-blue: #a3d5ff;
+}
+
+/* ========== RESET DRASTIS ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Exo 2', 'Poppins', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ========== BACKGROUND EPIC ========== */
+body {
+  background: var(--bg-main);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  animation: oceanDepth 20s ease infinite;
+  background-size: 400% 400%;
+}
+
+@keyframes oceanDepth {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ========== EFEK LAUT DINAMIS ========== */
+.ocean-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  overflow: hidden;
+}
+
+/* Deep Ocean Base */
+.deep-ocean {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at 30% 20%,
+    rgba(10, 14, 41, 0.9) 0%,
+    rgba(15, 27, 61, 0.8) 40%,
+    rgba(26, 43, 92, 0.6) 70%,
+    rgba(44, 74, 140, 0.3) 100%
+  );
+}
+
+/* Animated Waves */
+.waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 300px;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%231a2b5c"/></svg>') repeat-x;
+  background-size: 1200px 100%;
+  animation: waves 25s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+  opacity: 0.8;
+}
+
+.waves:nth-child(2) {
+  bottom: 30px;
+  animation: waves 18s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.125s infinite,
+    swell 7s ease -1.25s infinite;
+  opacity: 0.6;
+  background-size: 1100px 100%;
+}
+
+.waves:nth-child(3) {
+  bottom: 60px;
+  animation: waves 15s cubic-bezier(0.36, 0.45, 0.63, 0.53) -0.25s infinite;
+  opacity: 0.4;
+  background-size: 1000px 100%;
+}
+
+@keyframes waves {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes swell {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Bubbles Effect */
+.bubbles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.bubble {
+  position: absolute;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,247,255,0.05) 70%, transparent 100%);
+  border-radius: 50%;
+  animation: floatUp 15s infinite ease-in-out;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ========== CONTAINER UTAMA ========== */
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  z-index: 100;
+  position: relative;
+}
+
+/* ========== JUDUL EPIC ========== */
+h1 {
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 40px;
+  background: linear-gradient(
+    to right, 
+    var(--electric-blue), 
+    var(--cyan-glow), 
+    var(--light-cyan),
+    var(--electric-blue)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 
+    0 0 15px rgba(0, 168, 255, 0.3),
+    0 0 30px rgba(0, 247, 255, 0.2);
+  animation: shine 3s linear infinite;
+  letter-spacing: 2px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--electric-blue),
+    var(--cyan-glow),
+    var(--electric-blue),
+    transparent
+  );
+  border-radius: 2px;
+  filter: blur(1px);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ========== CARD 3D EFFECT ========== */
+#auth {
+  perspective: 1000px;
+}
+
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 45px 40px;
+  border: 1px solid var(--card-border);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(0, 168, 255, 0.1),
+    inset 0 0 20px rgba(255, 255, 255, 0.05);
+  transform-style: preserve-3d;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.card:hover::before {
+  left: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px) rotateX(5deg);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    0 0 60px rgba(0, 168, 255, 0.2),
+    0 0 100px rgba(0, 247, 255, 0.1),
+    inset 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+/* ========== FORM STYLING ========== */
+#loginForm {
+  position: relative;
+  z-index: 2;
+}
+
+#loginForm h2 {
+  text-align: center;
+  color: var(--text-white);
+  font-size: 2.5rem;
+  margin-bottom: 35px;
+  text-shadow: 0 0 10px rgba(0, 168, 255, 0.5);
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+#loginForm h2::after {
+  /* wave icon instead of lightning */
+  content: '🌊';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ========== INPUT FIELDS FUTURISTIK ========== */
+.input-container {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-container input {
+  width: 100%;
+  padding: 18px 20px 18px 55px;
+  background: rgba(10, 14, 41, 0.7);
+  border: 2px solid rgba(0, 168, 255, 0.2);
+  border-radius: 15px;
+  font-size: 16px;
+  color: var(--text-light);
+  transition: all 0.4s ease;
+  font-weight: 500;
+}
+
+.input-container input:focus {
+  outline: none;
+  border-color: var(--electric-blue);
+  box-shadow: 
+    0 0 20px rgba(0, 168, 255, 0.4),
+    0 0 40px rgba(0, 247, 255, 0.2),
+    inset 0 0 10px rgba(0, 168, 255, 0.1);
+  background: rgba(16, 24, 53, 0.9);
+  transform: translateY(-2px);
+}
+
+.input-container input::placeholder {
+  color: rgba(163, 213, 255, 0.5);
+}
+
+.input-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--electric-blue);
+  font-size: 20px;
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.input-container input:focus + .input-icon {
+  color: var(--cyan-glow);
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.8);
+}
+
+.input-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 168, 255, 0.1),
+    transparent
+  );
+  border-radius: 15px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.input-container input:focus ~ .input-glow {
+  opacity: 1;
+}
+
+/* ========== TOMBOL SUPER EPIC ========== */
+.btn-submit {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    var(--electric-blue) 0%,
+    var(--purple-accent) 50%,
+    var(--electric-blue) 100%
+  );
+  background-size: 200% auto;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  box-shadow: 
+    0 10px 30px rgba(0, 168, 255, 0.3),
+    0 0 20px rgba(108, 92, 231, 0.2);
+}
+
+.btn-submit:hover {
+  background-position: right center;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 15px 40px rgba(0, 168, 255, 0.5),
+    0 0 30px rgba(108, 92, 231, 0.3),
+    0 0 60px rgba(0, 247, 255, 0.2);
+}
+
+.btn-submit:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: 0.5s;
+}
+
+.btn-submit:hover::before {
+  left: 100%;
+}
+
+.btn-submit::after {
+  content: '➤';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover::after {
+  opacity: 1;
+  right: 15px;
+}
+
+/* ========== PESAN ERROR GLOW ========== */
+.msg {
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  animation: slideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  overflow: hidden;
+}
+
+.msg.error {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 71, 87, 0.15) 0%,
+    rgba(255, 71, 87, 0.05) 100%
+  );
+  color: #ff6b81;
+  border: 1px solid rgba(255, 107, 129, 0.3);
+  box-shadow: 
+    0 0 20px rgba(255, 107, 129, 0.2),
+    inset 0 0 10px rgba(255, 107, 129, 0.1);
+}
+
+.msg.success {
+  background: linear-gradient(
+    135deg,
+    rgba(46, 213, 115, 0.15) 0%,
+    rgba(46, 213, 115, 0.05) 100%
+  );
+  color: #2ed573;
+  border: 1px solid rgba(46, 213, 115, 0.3);
+  box-shadow: 
+    0 0 20px rgba(46, 213, 115, 0.2),
+    inset 0 0 10px rgba(46, 213, 115, 0.1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ========== LINK STYLING ========== */
+.form-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--text-blue);
+  font-size: 15px;
+}
+
+.form-footer a {
+  color: var(--cyan-glow);
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  padding: 2px 5px;
+  transition: all 0.3s ease;
+}
+
+.form-footer a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--electric-blue), var(--cyan-glow));
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.form-footer a:hover {
+  text-shadow: 0 0 10px rgba(0, 247, 255, 0.8);
+}
+
+.form-footer a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ========== EFEK TAMBAHAN ========== */
+/* Floating particles */
+.floating-elements {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.floating-element {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--cyan-glow);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan-glow), 0 0 20px var(--cyan-glow);
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Scan line effect */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cyan-glow),
+    transparent
+  );
+  animation: scan 3s infinite linear;
+  z-index: 1;
+  opacity: 0.3;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+  
+  .card {
+    padding: 35px 30px;
+  }
+  
+  .btn-submit {
+    padding: 18px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+  
+  .card {
+    padding: 30px 25px;
+    border-radius: 20px;
+  }
+  
+  #loginForm h2 {
+    font-size: 2rem;
+  }
+  
+  .input-container input {
+    padding: 16px 20px 16px 50px;
+  }
+}
+
+/* ========== UTILITY CLASSES ========== */
+.text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+
+.box-glow {
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.3);
+}
+
+.neon-border {
+  border: 1px solid var(--electric-blue);
+  box-shadow: 
+    inset 0 0 10px rgba(0, 168, 255, 0.2),
+    0 0 20px rgba(0, 168, 255, 0.2);
+}
